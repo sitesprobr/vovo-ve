@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vovó Vê — Forno & Afeto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbe9ec;
+      --card: #fffafb;
+      --ink: #5a3a2e;
+      --muted: #ab8678;
+      --accent: #d98fa0;
+      --accent2: #7a4a38;
+      --gold: #c98a6a;
+      --line: #f3dde2;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: 'Quicksand', system-ui, sans-serif;
+      font-weight: 500;
+      line-height: 1.5;
+      padding-bottom: 96px;
+      position: relative;
+      overflow-x: hidden;
+      background: radial-gradient(130% 70% at 50% 0%, #fdeef1 0%, #fbe0e6 55%, #f6d2da 100%);
+      background-attachment: fixed;
+    }
+
+    .brilhos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
+    .brilhos span {
+      position: absolute; top: -30px; color: #e9a9b8; opacity: 0;
+      animation: cairBrilho linear infinite; user-select: none; font-size: 18px;
+      text-shadow: 0 0 8px rgba(233,169,184,.6);
+    }
+    @keyframes cairBrilho {
+      0% { transform: translateY(-30px) rotate(0); opacity: 0 }
+      10% { opacity: .9 }
+      90% { opacity: .9 }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0 }
+    }
+
+    main { max-width: 620px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 1 }
+
+    header { text-align: center; padding: 30px 0 8px; overflow: visible }
+    .logo {
+      width: 160px; max-width: 52%; height: auto; object-fit: contain; margin: 6px auto 8px; display: none;
+      border-radius: 50%;
+      filter: drop-shadow(0 6px 16px rgba(180,120,130,.4));
+      animation: logoEntra .9s ease both, logoFlutua 3.6s ease-in-out .9s infinite;
+    }
+    @keyframes logoEntra { 0% { opacity: 0; transform: scale(.7) } 60% { transform: scale(1.05) } 100% { opacity: 1; transform: scale(1) } }
+    @keyframes logoFlutua { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    .selo {
+      font-family: 'Pacifico', cursive; font-size: 30px; color: var(--accent2); margin: 4px 0 0;
+    }
+    .titulo {
+      font-family: 'Pacifico', cursive; font-size: 46px; line-height: 1; margin: 2px 0 2px; color: var(--accent2);
+      text-shadow: 0 2px 6px rgba(180,120,130,.25);
+    }
+    .tag { color: var(--muted); margin: 8px 0 0; font-weight: 700; letter-spacing: .3px }
+    .insta { color: var(--accent); margin: 4px 0 0; font-weight: 800; font-size: 14px }
+    .aviso-topo {
+      display: inline-block; margin: 14px auto 0; background: rgba(217,143,160,.15); border: 1px solid var(--accent);
+      color: var(--accent2); font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+    }
+    .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent) }
+
+    .cat {
+      font-family: 'Pacifico', cursive; font-size: 34px; color: #fff;
+      background: linear-gradient(90deg, var(--accent), var(--accent2)); padding: 8px 26px; border-radius: 999px;
+      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(180,120,130,.3);
+    }
+    .cat-wrap { text-align: center }
+    .cat-nota { color: var(--muted); font-size: 13px; font-weight: 600; margin: 4px 0 14px }
+
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(180,120,130,.12); transition: transform .2s ease, box-shadow .2s ease }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(180,120,130,.2) }
+    .item .esq { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0 }
+    .item .thumb { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; border: 1px solid var(--line); cursor: pointer; background: #fbe9ec }
+    .item .nome-wrap { flex: 1; min-width: 0 }
+    .item .nome { font-weight: 800; font-size: 17px; color: var(--accent2) }
+    .item .desc { color: var(--muted); font-size: 12.5px; margin-top: 2px }
+    .item .desc b { color: var(--accent); font-weight: 800; font-size: 14px }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease }
+    .reveal.show { opacity: 1; transform: none }
+
+    .q { display: flex; align-items: center; gap: 8px; flex: none }
+    .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--accent2); font: 700 20px/1 inherit; cursor: pointer }
+    .q button.add { background: var(--accent); color: #fff }
+    .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--ink) }
+
+    .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center }
+    .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent2); margin: 0 }
+    .pix .pix-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px }
+    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fbe9ec; border: 1px dashed var(--accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
+    .pix .pix-chave .pix-valor { font-weight: 800; color: var(--accent2); word-break: break-all; text-align: left; font-size: 15px }
+    .pix .pix-copiar { flex: none; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 700 13px inherit; padding: 10px 16px; cursor: pointer }
+    .pix .pix-copiar.ok { background: #2e9e4f }
+    .pix .pix-titular { color: var(--ink); font-weight: 700; font-size: 14px; margin: 4px 0 2px }
+    .pix .pix-aviso { color: var(--muted); font-size: 12.5px; margin-top: 8px }
+
+    .pagamento { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
+    .pagamento .pag-tit { font-family: 'Pacifico', cursive; font-size: 22px; color: var(--accent2); margin: 0 0 12px }
+    .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
+    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #fbe9ec; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
+
+    .info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
+    .info p { margin: 5px 0 }
+    .info a { color: var(--accent); font-weight: 700 }
+    .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px }
+
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #f6d2da; border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10 }
+    .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
+    .bar button:not(:disabled) { animation: pulsaBtn 2s ease-in-out infinite }
+    .bar button:disabled { opacity: .5; cursor: default; animation: none }
+    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(217,143,160,.5) } 70% { box-shadow: 0 0 0 12px rgba(217,143,160,0) } }
+
+    .overlay { position: fixed; inset: 0; background: rgba(90,58,46,.45); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
+    .overlay.aberto { opacity: 1; pointer-events: auto }
+
+    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--card); border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(90,58,46,.3) }
+    .drawer.aberto { transform: translateY(0) }
+    .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px }
+    .drawer-topo h3 { font-family: 'Pacifico', cursive; font-size: 24px; margin: 0; color: var(--accent2) }
+    .drawer-fechar { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--line); color: var(--accent2); font: 700 18px/1 inherit; cursor: pointer }
+    .drawer-itens { overflow-y: auto; padding: 4px 20px; flex: 1; min-height: 60px }
+    .drawer-itens .vazio { color: var(--muted); text-align: center; padding: 30px 0 }
+    .drawer-total { padding: 8px 20px; font-weight: 700; color: var(--accent2); text-align: right; font-size: 16px }
+    .ci { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink) }
+    .ci .nome { flex: 1; font-size: 14.5px; color: var(--ink) }
+    .ci .nome b { color: var(--accent2); font-weight: 800 }
+    .ci .nome small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px }
+    .drawer-dados { padding: 6px 20px 2px }
+    .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: var(--ink) }
+    .drawer-dados input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fffdfe; color: var(--ink); font: 500 15px inherit; padding: 11px }
+    .drawer-dados .dica { color: var(--muted); font-size: 12px; font-weight: 600; margin: 6px 0 0 }
+    .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
+    .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
+    .pix-pedido { margin: 0 20px 10px; background: #fbe9ec; border: 1px dashed var(--accent); border-radius: 14px; padding: 14px; text-align: center; display: none }
+    .pix-pedido.ativo { display: block }
+    .pix-pedido .pp-tit { font-weight: 800; color: var(--accent2); font-size: 15px; margin-bottom: 4px }
+    .pix-pedido .pp-sub { color: var(--muted); font-size: 12px; margin-bottom: 10px }
+    .pix-pedido .pp-code { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 11px; color: var(--ink); word-break: break-all; max-height: 70px; overflow: auto; text-align: left }
+    .pix-pedido .pp-copiar { margin-top: 10px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 700 14px inherit; padding: 11px 18px; cursor: pointer; width: 100% }
+    .pix-pedido .pp-copiar.ok { background: #2e9e4f }
+    .pix-pedido .pp-aviso { color: var(--muted); font-size: 11.5px; margin-top: 8px }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brilhos, .bar button, .logo { animation: none !important }
+      .reveal { opacity: 1; transform: none }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="brilhos" id="brilhos" aria-hidden="true"></div>
+  <main>
+    <header>
+      <img class="logo" id="logo" src="logo_vovo_ve.png" alt="Vovó Vê">
+      <h1 class="titulo">Vovó Vê</h1>
+      <p class="tag">🍪 Forno & Afeto • afeto em forma de cookie 💕</p>
+      <p class="insta">📷 @vovo.ve_fornoeafeto</p>
+      <div class="aviso-topo">🍪 Feito com amor, sob encomenda • peça pelo WhatsApp</div>
+      <div class="divisor"></div>
+    </header>
+
+    <div class="cat-wrap"><div class="cat">🍪 Cookies</div></div>
+    <p class="cat-nota">Recheados, macios e irresistíveis 💕</p>
+    <div id="cookies"></div>
+
+    <div class="pix" id="pix-box">
+      <p class="pix-tit">💳 Pagamento via Pix</p>
+      <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp 💕</p>
+      <div class="pix-chave">
+        <span class="pix-valor" id="pix-valor">62235018000120</span>
+        <button class="pix-copiar" id="pix-copiar" type="button">Copiar</button>
+      </div>
+      <p class="pix-titular">Ana Paula Fonseca Postali</p>
+      <p class="pix-aviso">Após o Pix, mande o comprovante no WhatsApp para confirmar seu pedido.</p>
+    </div>
+
+    <div class="pagamento">
+      <p class="pag-tit">💳 Formas de Pagamento</p>
+      <div class="pag-opts">
+        <span class="pag-opt">📲 Pix</span>
+        <span class="pag-opt">💵 Dinheiro</span>
+        <span class="pag-opt">💳 Cartão</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <p>🍪 Monte seu pedido e chame no WhatsApp!</p>
+      <p>Instagram: <a href="https://instagram.com/vovo.ve_fornoeafeto" target="_blank" rel="noopener">@vovo.ve_fornoeafeto</a></p>
+      <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
+    </div>
+  </main>
+
+  <div class="bar"><button id="send" disabled>Escolha seus cookies</button></div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Resumo do pedido">
+    <div class="drawer-topo">
+      <h3>Seu pedido 🍪</h3>
+      <button class="drawer-fechar" id="fechar" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-itens" id="carrinho-itens"></div>
+    <div class="drawer-total" id="drawer-total"></div>
+    <div class="drawer-dados">
+      <label for="c-nome">Seu nome</label>
+      <input id="c-nome" type="text" placeholder="Nome completo">
+      <label for="c-tel">Telefone / WhatsApp</label>
+      <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
+      <label for="c-end">Endereço de entrega (ou retirada)</label>
+      <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
+      <label for="c-obs">Observações (opcional)</label>
+      <input id="c-obs" type="text" placeholder="Ex: data de entrega, recado...">
+    </div>
+    <div class="pix-pedido" id="pix-pedido">
+      <div class="pp-tit">📲 Pix do seu pedido</div>
+      <div class="pp-sub">Copie o código, pague no app do banco e envie o comprovante no WhatsApp 💕</div>
+      <div class="pp-code" id="pp-code"></div>
+      <button class="pp-copiar" id="pp-copiar" type="button">Copiar código Pix</button>
+      <div class="pp-aviso">Titular: Ana Paula Fonseca Postali • valor já incluso no código</div>
+    </div>
+    <div class="drawer-rodape">
+      <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
+    </div>
+  </aside>
+
+  <script src="menu.js"></script>
+  <script>
+    var WHATS = "5543991210176";
+    var qty = {};
+
+    function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+
+    var PIX_CHAVE = "62235018000120";
+    var PIX_NOME = "ANA PAULA FONSECA POSTALI";
+    var PIX_CIDADE = "";
+
+    function tira(txt) {
+      return txt.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase();
+    }
+    function ef(id, valor) {
+      var v = String(valor);
+      var tam = ("00" + v.length).slice(-2);
+      return id + tam + v;
+    }
+    function crc16(payload) {
+      var polinomio = 0x1021, resultado = 0xFFFF;
+      for (var i = 0; i < payload.length; i++) {
+        resultado ^= (payload.charCodeAt(i) << 8);
+        for (var j = 0; j < 8; j++) {
+          if ((resultado & 0x8000) !== 0) resultado = (resultado << 1) ^ polinomio;
+          else resultado = resultado << 1;
+          resultado &= 0xFFFF;
+        }
+      }
+      return ("000" + resultado.toString(16).toUpperCase()).slice(-4);
+    }
+    function gerarPix(valor) {
+      var nome = tira(PIX_NOME).substring(0, 25);
+      var cidade = tira(PIX_CIDADE || "BRASIL").substring(0, 15);
+      var mai = ef("00", "BR.GOV.BCB.PIX") + ef("01", PIX_CHAVE);
+      var payload =
+        ef("00", "01") +
+        ef("26", mai) +
+        ef("52", "0000") +
+        ef("53", "986") +
+        ef("54", valor.toFixed(2)) +
+        ef("58", "BR") +
+        ef("59", nome) +
+        ef("60", cidade) +
+        ef("62", ef("05", "***")) +
+        "6304";
+      return payload + crc16(payload);
+    }
+
+    (function () {
+      var z = document.getElementById("zap-link");
+      z.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo catálogo da Vovó Vê 🍪 e gostaria de fazer um pedido.");
+    })();
+
+    (function () {
+      var box = document.getElementById("brilhos");
+      if (!box) return;
+      var emojis = ["🍪", "💕", "✨", "🤎", "🩷"];
+      for (var i = 0; i < 16; i++) {
+        var s = document.createElement("span");
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.fontSize = (12 + Math.random() * 14) + "px";
+        s.style.animationDuration = (7 + Math.random() * 8) + "s";
+        s.style.animationDelay = (Math.random() * 8) + "s";
+        box.appendChild(s);
+      }
+    })();
+
+    function keyOf(cat, i) { return cat + "#" + i; }
+
+    function render(id, cat, list) {
+      var box = document.getElementById(id);
+      if (!box || !list) return;
+      list.forEach(function (it, i) {
+        var n = it[0], sub = it[1] || "", preco = it[2], img = it[3] || "";
+        var key = keyOf(cat, i);
+        var card = document.createElement("div"); card.className = "item reveal";
+        var esq = document.createElement("div"); esq.className = "esq";
+        if (img) {
+          var im = document.createElement("img"); im.className = "thumb"; im.src = img; im.alt = n; im.loading = "lazy";
+          esq.appendChild(im);
+        }
+        var wrap = document.createElement("div"); wrap.className = "nome-wrap";
+        var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
+        wrap.appendChild(nm);
+        var dline = document.createElement("div"); dline.className = "desc";
+        dline.innerHTML = (sub ? sub + "<br>" : "") + "<b>" + fmt(preco) + "</b>";
+        wrap.appendChild(dline);
+        esq.appendChild(wrap);
+        var q = document.createElement("div"); q.className = "q";
+        var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+        var out = document.createElement("output"); out.hidden = true;
+        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+        function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+        plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, preco: preco, n: 0 }; qty[key].n++; upd(); };
+        minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+        q.append(minus, out, plus);
+        card.append(esq, q);
+        box.appendChild(card);
+      });
+    }
+
+    render("cookies", "cookies", data.cookies);
+
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("show"); }); return; }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("show"); obs.unobserve(en.target); } });
+      }, { threshold: .1 });
+      els.forEach(function (e) { obs.observe(e); });
+    })();
+
+    function totalItens() { var t = 0; for (var k in qty) t += qty[k].n; return t; }
+    function totalValor() { var v = 0; for (var k in qty) v += qty[k].n * qty[k].preco; return v; }
+
+    function sync() {
+      var t = totalItens();
+      var b = document.getElementById("send");
+      b.disabled = !t;
+      b.textContent = t ? "Ver pedido (" + t + (t > 1 ? " cookies" : " cookie") + ")" : "Escolha seus cookies";
+      if (document.getElementById("drawer").classList.contains("aberto")) renderCarrinho();
+    }
+
+    function renderCarrinho() {
+      var box = document.getElementById("carrinho-itens");
+      box.innerHTML = "";
+      var keys = []; for (var k in qty) if (qty[k].n) keys.push(k);
+      var dados = document.querySelector(".drawer-dados");
+      var totalEl = document.getElementById("drawer-total");
+      if (!keys.length) {
+        var v = document.createElement("p"); v.className = "vazio";
+        v.textContent = "Seu pedido está vazio.";
+        box.appendChild(v);
+        document.getElementById("finalizar").disabled = true;
+        totalEl.textContent = "";
+        if (dados) dados.style.display = "none";
+        var ppVazio = document.getElementById("pix-pedido"); if (ppVazio) ppVazio.classList.remove("ativo");
+        return;
+      }
+      if (dados) dados.style.display = "";
+      document.getElementById("finalizar").disabled = false;
+      keys.forEach(function (key) {
+        var it = qty[key];
+        var row = document.createElement("div"); row.className = "ci";
+        var nome = document.createElement("span"); nome.className = "nome";
+        nome.innerHTML = "<b>" + it.nome + "</b>";
+        var q = document.createElement("div"); q.className = "q";
+        var minus = document.createElement("button"); minus.textContent = "−";
+        var out = document.createElement("output"); out.textContent = it.n;
+        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+        minus.onclick = function () { it.n--; if (it.n <= 0) delete qty[key]; sync(); };
+        plus.onclick = function () { it.n++; sync(); };
+        q.append(minus, out, plus);
+        row.append(nome, q);
+        box.appendChild(row);
+      });
+      var t = totalItens();
+      totalEl.textContent = "Total: " + t + " cookie" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+      var pp = document.getElementById("pix-pedido");
+      var ppCode = document.getElementById("pp-code");
+      if (pp && ppCode) {
+        var tv = totalValor();
+        if (tv > 0) { ppCode.textContent = gerarPix(tv); pp.classList.add("ativo"); }
+        else { pp.classList.remove("ativo"); }
+      }
+    }
+
+    function abrirCarrinho() { renderCarrinho(); document.getElementById("overlay").classList.add("aberto"); document.getElementById("drawer").classList.add("aberto"); }
+    function fecharCarrinho() { document.getElementById("overlay").classList.remove("aberto"); document.getElementById("drawer").classList.remove("aberto"); }
+
+    document.getElementById("send").onclick = abrirCarrinho;
+    document.getElementById("fechar").onclick = fecharCarrinho;
+    document.getElementById("overlay").onclick = fecharCarrinho;
+
+    function val(id) { var e = document.getElementById(id); return e && e.value ? e.value.trim() : ""; }
+    document.getElementById("finalizar").onclick = function () {
+      if (!totalItens()) return;
+      var lines = [];
+      for (var k in qty) {
+        if (!qty[k].n) continue;
+        var it = qty[k];
+        lines.push("• " + it.n + "x " + it.nome + " — " + fmt(it.n * it.preco));
+      }
+      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
+      var t = totalItens();
+      var msg = "Olá! Gostaria de fazer um pedido na Vovó Vê 🍪:\n" + lines.join("\n");
+      msg += "\n\nTotal: " + t + " cookie" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+      if (nome) msg += "\nNome: " + nome;
+      if (tel) msg += "\nTelefone: " + tel;
+      if (end) msg += "\nEndereço: " + end;
+      if (obs) msg += "\nObservações: " + obs;
+      msg += "\n\n💳 Pagamento via Pix (copie o código no site)\nTitular: " + PIX_NOME;
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
+    };
+
+    (function () {
+      var btn = document.getElementById("pix-copiar");
+      if (!btn) return;
+      btn.onclick = function () {
+        var chave = document.getElementById("pix-valor").textContent.trim();
+        function ok() { btn.textContent = "✓ Copiado!"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(chave).then(ok, function () { prompt("Copie a chave Pix:", chave); });
+        } else {
+          prompt("Copie a chave Pix:", chave);
+        }
+      };
+    })();
+
+    (function () {
+      var btn = document.getElementById("pp-copiar");
+      if (!btn) return;
+      btn.onclick = function () {
+        var codigo = document.getElementById("pp-code").textContent.trim();
+        if (!codigo) return;
+        function ok() { btn.textContent = "✓ Código copiado!"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = "Copiar código Pix"; btn.classList.remove("ok"); }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(codigo).then(ok, function () { prompt("Copie o código Pix:", codigo); });
+        } else {
+          prompt("Copie o código Pix:", codigo);
+        }
+      };
+    })();
+  </script>
+</body>
+
+</html>
