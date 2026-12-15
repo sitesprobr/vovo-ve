@@ -83,6 +83,16 @@
     .cat-wrap { text-align: center }
     .cat-nota { color: var(--muted); font-size: 13px; font-weight: 600; margin: 4px 0 14px }
 
+    /* banner e categoria de Natal */
+    .natal-banner { background: linear-gradient(135deg, #8f1824, #1f7a3d); border: 2px solid #e3c06a; border-radius: 20px; padding: 18px; margin: 30px 0 6px; text-align: center; box-shadow: 0 6px 20px rgba(122,20,32,.3) }
+    .natal-banner .nb-top { font-size: 20px; letter-spacing: 5px; margin-bottom: 2px }
+    .natal-banner .nb-tit { font-family: 'Pacifico', cursive; font-size: 30px; color: #fff; margin: 2px 0; text-shadow: 0 2px 6px rgba(0,0,0,.4) }
+    .natal-banner .nb-sub { color: #ffe9b0; font-weight: 700; font-size: 13px; margin: 6px 0 0 }
+    .cat-natal { background: linear-gradient(90deg, #8f1824, #1f7a3d); border: 2px solid #e3c06a }
+    .item.item-natal { border: 1px solid #e7cf9e; background: #fffdf7 }
+    .item.item-natal .nome { color: #8f1824 }
+    .item.item-natal .desc b { color: #1f7a3d }
+
     .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(180,120,130,.12); transition: transform .2s ease, box-shadow .2s ease }
     .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(180,120,130,.2) }
     .item .esq { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0 }
@@ -179,6 +189,15 @@
     <p class="cat-nota">Recheados, macios e irresistíveis 💕</p>
     <div id="cookies"></div>
 
+    <div class="natal-banner reveal">
+      <div class="nb-top">🎄 ✨ 🎁 ✨ 🎄</div>
+      <div class="nb-tit">Especial de Natal</div>
+      <p class="nb-sub">Edição limitada • Encomendas abertas • Entregas a partir de 16/12 🎅</p>
+    </div>
+    <div class="cat-wrap"><div class="cat cat-natal">🎄 Especial de Natal</div></div>
+    <p class="cat-nota">Lembrancinhas fofas e o delicioso Cookietone 🎅🍪</p>
+    <div id="natal"></div>
+
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
       <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp 💕</p>
@@ -224,7 +243,7 @@
       <label for="c-end">Endereço de entrega (ou retirada)</label>
       <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: data de entrega, recado...">
+      <input id="c-obs" type="text" placeholder="Ex: mensagem da tag, sabor, data de entrega...">
     </div>
     <div class="pix-pedido" id="pix-pedido">
       <div class="pp-tit">📲 Pix do seu pedido</div>
@@ -309,13 +328,13 @@
 
     function keyOf(cat, i) { return cat + "#" + i; }
 
-    function render(id, cat, list) {
+    function render(id, cat, list, classeExtra) {
       var box = document.getElementById(id);
       if (!box || !list) return;
       list.forEach(function (it, i) {
         var n = it[0], sub = it[1] || "", preco = it[2], img = it[3] || "";
         var key = keyOf(cat, i);
-        var card = document.createElement("div"); card.className = "item reveal";
+        var card = document.createElement("div"); card.className = "item reveal" + (classeExtra ? " " + classeExtra : "");
         var esq = document.createElement("div"); esq.className = "esq";
         if (img) {
           var im = document.createElement("img"); im.className = "thumb"; im.src = img; im.alt = n; im.loading = "lazy";
@@ -342,6 +361,7 @@
     }
 
     render("cookies", "cookies", data.cookies);
+    render("natal", "natal", data.natal, "item-natal");
 
     (function () {
       var els = document.querySelectorAll(".reveal");
@@ -359,7 +379,7 @@
       var t = totalItens();
       var b = document.getElementById("send");
       b.disabled = !t;
-      b.textContent = t ? "Ver pedido (" + t + (t > 1 ? " cookies" : " cookie") + ")" : "Escolha seus cookies";
+      b.textContent = t ? "Ver pedido (" + t + (t > 1 ? " itens" : " item") + ")" : "Escolha seus cookies";
       if (document.getElementById("drawer").classList.contains("aberto")) renderCarrinho();
     }
 
@@ -397,7 +417,7 @@
         box.appendChild(row);
       });
       var t = totalItens();
-      totalEl.textContent = "Total: " + t + " cookie" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+      totalEl.textContent = "Total: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       var pp = document.getElementById("pix-pedido");
       var ppCode = document.getElementById("pp-code");
       if (pp && ppCode) {
@@ -426,7 +446,7 @@
       var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
       var t = totalItens();
       var msg = "Olá! Gostaria de fazer um pedido na Vovó Vê 🍪:\n" + lines.join("\n");
-      msg += "\n\nTotal: " + t + " cookie" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+      msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
       if (end) msg += "\nEndereço: " + end;
